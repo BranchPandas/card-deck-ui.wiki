@@ -1,7 +1,4 @@
 
-
-
-
 # What will the UI look like?
 
 

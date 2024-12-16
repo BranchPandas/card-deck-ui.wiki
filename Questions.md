@@ -4,7 +4,7 @@ Make sure that you give questions a header by using the markdown # tags. Related
 
 ## Nested Example question
 
-lorem
+lorem... Whoever writes the first question can delete this placeholder content.
 
 # Another root level question
 
