@@ -16,7 +16,7 @@ This project uses Express.js to serve content. After running `npm run dev` you s
 
 ### playground-pages/
 
-# webpack.components.config.js
+## webpack.components.config.js
 
 
 
