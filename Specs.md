@@ -79,7 +79,11 @@ Note the use of template strings
 ```
 
 ```html
-<!-- pages/game-room -->
+<!-- 
+ pages/game-room 
+ 
+ This is an example of how the client file would use the component.
+ -->
 
  <card-component suit="hearts" rank="2"></card-component> 
 
