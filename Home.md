@@ -18,6 +18,9 @@
 
 [Explore the project specs](https://github.com/BranchPandas/card-deck-ui/wiki/Specs) and the [Pull Request guidelines](https://github.com/BranchPandas/card-deck-ui/wiki/Pull-Request-Guidelines) and review the [Project Setup](https://github.com/BranchPandas/card-deck-ui/wiki/Project-Setup)
 
+
+View the [Project Kanban Board](https://github.com/orgs/BranchPandas/projects/1)
+
 If you have questions, please document the questions in this wiki under the [Questions wiki page](https://github.com/BranchPandas/card-deck-ui/wiki/Questions).
 
 
