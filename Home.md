@@ -19,7 +19,10 @@
 [Explore the project specs](https://github.com/BranchPandas/card-deck-ui/wiki/Specs) and the [Pull Request guidelines](https://github.com/BranchPandas/card-deck-ui/wiki/Pull-Request-Guidelines) and review the [Project Setup](https://github.com/BranchPandas/card-deck-ui/wiki/Project-Setup)
 
 
-View the [Project Kanban Board](https://github.com/orgs/BranchPandas/projects/1)
+View the [Project Kanban Board](https://github.com/orgs/BranchPandas/projects/1) for todo items for this project.
+- Make sure to read the title and description
+- Move the item to "In Progress"
+- Also Assign yourself to the task so we know who is working on it.
 
 If you have questions, please document the questions in this wiki under the [Questions wiki page](https://github.com/BranchPandas/card-deck-ui/wiki/Questions).
 
