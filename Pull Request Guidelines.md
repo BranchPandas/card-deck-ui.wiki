@@ -1,9 +1,10 @@
 # Pull Request Guidelines
 
-Make your own branches for your work. Run `git switch -b [new-branch-name]`
+Make your own branches for your work. Run `git switch -c [new-branch-name]`
 
-When you have some code that looks good, set up a pull request on github for you branch. Request your branch be merged with `master`. 
+When you have some code that looks good, set up a pull request on github for you branch. Request your branch be merged with `main`. 
 
-This PR should be reviewed before merging with `master`.
+This PR should be reviewed before merging with `main`.
 
-There is a Github push role blocking anyone from directly pushing to `master`. The only way to get your code up to GitHub is to use another branch name.
+There is a Github push role blocking anyone from directly pushing to `main`. The only way to get your code up to GitHub is to use another branch name.
+If you try to push to `main`, you will get an error.
