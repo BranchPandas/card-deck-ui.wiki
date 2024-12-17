@@ -1,70 +1,89 @@
 
 # What will the UI look like?
 
+It will be similar to sitting around a table playing a card game. 
+You will be able to hold your card and move them.
+You will see other players around the table and see floating video elements above the cards (showing other players video feed)
+You will be able to slightly look around via the gyroscope API if available
 
 
+## Table component
 
+A perfect circle "round table" in the middle
+CSS will be used to transform the table in space (Transform style property)
+
+## Card Component
+
+This will have the same dimensions as a card. Card faces are loaded via a sprite and mapped the the card elements.
+Cards are touch/drag/click sensitive.
+
+## Player Component
+
+There can be a client-player and adversary-players.
+
+The client-player is the one playing the game via their phone.
+Their cards are up in front, as if holding the phone is the same as holding the cards.
+The cards are spread fanned out in the hand. You can still see the table and other players.
+
+The adversary player, holds card in the fanned position. You can only see the backs of the card.
+We won't render the card faces on the adversary (to prevent cheating)
 
 
 # Animation technique 
-    transition position styles
 
-# CSS technique  
+The cards will have a style `transition: position 0.4s`
 
-    Using a projection method to get a card to animate to correct location
+The animation from card to table requires a projection method.
+This projection method will help with setting cards down and picking them up.
+
 
 # Custom components
-    The ability to use html tag syntax for components
-    Grouping logic, styles, markdown.
-    Markdown to also be dynamic 
-    A way to communicate with elements within templates
+
+Custom components are one of the ways to create reusable logic contained in html tags. Don't include other frameworks.
+Custom HTML components come in two flavors: Normal version and shadow dom version. We are using the normal version.
+So if when researching custom HTML components, you hear about using the shadow dom, just ignore the shadow dom parts of the example. 
+
+> The shadom dom is basically like an IFrame and makes it harder to interact with the component from the outside. The normal version works as you'd expect with HTML. You can alter the styles and logic from outside the component.
 
 
---- 
+Here's an example component folder
 
-# Tasks to assign
+```js
+// components/card/index.js
 
-- Create repo
-  - file structures
-  - bundler
-  - server.js
-- Create components
-  - cards
-    - Players cards
-      - 3D plane
-    - Opponents Cards
-      - 3D plane
-  - Player hand
-    - Fan of cards
-  - Table
-    - 3D plane
-
-# Research
-
-- How to access the gyroscope API in browsers which have it.
-- The Projection method for moving cards to the table. 
-- Getting a sprite and a method which cast images to html cards
+import { createCustomElement } from "../custom-html-element";
+import cardTemplate from "./index.html.txt";
+import style from "./style.scss";
+import cardSprite from "../../assets/card-skins/captainlaptop.itch.io.jpg";
 
 
-## Tasks
+createCustomElement('card-component',  // <----------- Define a name for the new HTML tag (must be unique)
+function() {
+    /* 
+    This function body is evaluated after the element has been added to the DOM
+    
+    Access it with the `this` keyword
+    */ 
+}, 
+cardTemplate, style, // <------- Pass the html template and any styles
+{
+    attributes: ['rank', 'suit']  // <--------- Pass attributes that you want to be able to pass to the component
+})
+```
 
-1. Create File Structure
-   1. Create directory app/pages
-      1. Create a demo page for WIP
-      2.  Each page can have index.html, index.js, and styles.css file
-   2. Create an express server that treats every directory of app/pages/<ex-directory-name>/ as a static folder
-      1. app/pages/<page-slug>/*.*
-         1. Each page can have index.html, index.js, and styles.css file
-   3. The express server should also server a root level static folder for assets and other files.
-   4. Set up a webpack configuration for custom components
-      1. Create app/components directory
-         1. component folders 
-            1. index.html.txt
-            2. index.scss.txt
-            3. index.js
-         2. Add the component utility method
+```html
+<!-- components/card/index.html.txt
+Note the use of template strings 
+-->
+<div class="card"> Card ${rank ? "Rank: " + rank : ""} ${suit ? "Suit: " + suit : ""}</div>
+```
 
+```html
+<!-- pages/game-room -->
 
+ <card-component suit="hearts" rank="2"></card-component> 
+
+```
     
 
 
